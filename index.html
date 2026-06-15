@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chalé A-Frame Parobé | Refúgio na natureza, Serra Gaúcha</title>
+<meta name="description" content="Chalé A-Frame privativo em Parobé/RS. Fogo de chão, lago, deck, parrilla. Refúgio na natureza para casais e pequenas famílias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7EFE3;
+    --cream-warm: #F1E5D3;
+    --wood: #2B231C;
+    --wood-soft: #3D3027;
+    --terracotta: #C1542D;
+    --terracotta-deep: #9E3F1F;
+    --pine: #5C6B4F;
+    --sunset: #E8A87C;
+    --line: rgba(43,35,28,0.12);
+    --line-light: rgba(247,239,227,0.18);
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Work Sans', sans-serif;
+
+    --container: 1140px;
+    --gutter: clamp(20px, 5vw, 64px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--wood);
+    background: var(--cream);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 500; }
+  h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+  h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); font-weight: 600; }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+
+  .eyebrow.on-dark { color: var(--sunset); }
+
+  p { font-size: 1.05rem; max-width: 58ch; }
+  p.lede { font-size: 1.2rem; font-weight: 300; }
+
+  /* ====== Buttons ====== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    padding: 0.95rem 2rem;
+    border-radius: 2px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--terracotta);
+    color: var(--cream);
+  }
+  .btn-primary:hover {
+    background: var(--terracotta-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(158,63,31,0.6);
+  }
+  .btn-outline {
+    background: transparent;
+    border-color: var(--wood);
+    color: var(--wood);
+  }
+  .btn-outline:hover {
+    background: var(--wood);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+  .btn-outline.on-dark {
+    border-color: var(--cream);
+    color: var(--cream);
+  }
+  .btn-outline.on-dark:hover {
+    background: var(--cream);
+    color: var(--wood);
+  }
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.25s ease; }
+  .btn:hover svg { transform: translateX(3px); }
+
+  .small-note {
+    font-size: 0.85rem;
+    color: var(--wood-soft);
+    opacity: 0.75;
+    margin-top: 0.9rem;
+    max-width: 40ch;
+  }
+  .small-note.on-dark { color: var(--cream); opacity: 0.6; }
+
+  /* ====== A-Frame divider ====== */
+  .aframe-divider {
+    width: 100%;
+    height: clamp(60px, 12vw, 130px);
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+  .div-cream-to-wood { fill: var(--cream); }
+  .div-wood-to-cream { fill: var(--wood); }
+  .div-cream-to-warm { fill: var(--cream); }
+  .div-warm-to-cream { fill: var(--cream-warm); }
+
+  /* ====== Header / Nav ====== */
+  .nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    padding: 1.6rem var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav .brand {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+  .nav .brand span { color: var(--sunset); }
+  .nav .btn { padding: 0.7rem 1.5rem; font-size: 0.85rem; }
+
+  /* ====== Hero ====== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 120% 80% at 50% 0%, rgba(232,168,124,0.35), transparent 60%),
+      linear-gradient(180deg, #4a3326 0%, #2B231C 55%, #211A14 100%);
+  }
+
+  .hero-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(43,35,28,0.25) 0%, rgba(43,35,28,0.40) 55%, rgba(43,35,28,0.85) 100%);
+  }
+
+  .hero-mountains {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    opacity: 0.9;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding-top: 4rem;
+    padding-bottom: clamp(80px, 14vw, 160px);
+    color: var(--cream);
+  }
+
+  .hero-content .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+  .hero-content .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--sunset);
+  }
+
+  .hero h1 {
+    color: var(--cream);
+    max-width: 14ch;
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sunset);
+    font-weight: 400;
+  }
+
+  .hero p.lede {
+    color: var(--cream);
+    opacity: 0.85;
+    margin-bottom: 2.2rem;
+    max-width: 42ch;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* ====== Sections base ====== */
+  section { position: relative; }
+
+  .section {
+    padding: clamp(70px, 11vw, 130px) 0;
+  }
+  .section-dark {
+    background: var(--wood);
+    color: var(--cream);
+  }
+  .section-dark h2, .section-dark h3 { color: var(--cream); }
+  .section-dark p { color: var(--cream); opacity: 0.82; }
+  .section-warm { background: var(--cream-warm); }
+
+  .section-head {
+    max-width: 640px;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section-head h2 { margin-top: 0.6rem; margin-bottom: 1rem; }
+  .section-head.center p { margin-left: auto; margin-right: auto; }
+
+  .section-cta { margin-top: 2.5rem; }
+
+  /* ====== Section 2: Experience ====== */
+  .experience-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .experience-text p { margin-bottom: 1.3rem; }
+  .experience-text p:last-of-type { margin-bottom: 0; }
+  .experience-text .accent-line {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--terracotta);
+    margin: 1.6rem 0;
+  }
+
+  .experience-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .experience-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .experience-visual .frame-tag {
+    position: absolute;
+    bottom: 1.5rem; left: 1.5rem;
+    background: rgba(247,239,227,0.92);
+    color: var(--wood);
+    padding: 0.7rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* ====== Section 3: Differentials ====== */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1px;
+    background: var(--line-light);
+    border: 1px solid var(--line-light);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .diff-item {
+    background: var(--wood);
+    padding: 2rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: background 0.3s ease;
+  }
+  .diff-item:hover { background: var(--wood-soft); }
+  .diff-item .icon {
+    width: 38px; height: 38px;
+    color: var(--sunset);
+  }
+  .diff-item .icon svg { width: 100%; height: 100%; }
+  .diff-item span {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--cream);
+  }
+
+  .diff-tagline {
+    margin-top: 3rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--sunset);
+    max-width: 50ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ====== Section 4: Gallery ====== */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 0.6rem;
+  }
+  .gallery-grid .g-item {
+    overflow: hidden;
+    border-radius: 3px;
+    position: relative;
+  }
+  .gallery-grid .g-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .gallery-grid .g-item:hover img { transform: scale(1.06); }
+  .gallery-grid .g-item .g-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0.8rem 1rem 0.6rem;
+    background: linear-gradient(180deg, transparent, rgba(43,35,28,0.75));
+    color: var(--cream);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .gallery-grid .g-item:hover .g-label { opacity: 1; }
+
+  .gallery-grid .g-wide { grid-column: span 2; }
+  .gallery-grid .g-tall { grid-row: span 2; }
+
+  .gallery-cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+  .gallery-cta p { margin: 0 auto 1.5rem; }
+
+  /* ====== Section 5: Ideal for ====== */
+  .ideal-wrap {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .ideal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .ideal-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    font-size: 1.05rem;
+  }
+  .ideal-list li .mark {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    margin-top: 0.15rem;
+    color: var(--terracotta);
+  }
+  .ideal-closing {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--pine);
+  }
+  .ideal-closing strong { font-style: normal; font-weight: 600; }
+
+  /* ====== Section 6: Moments ====== */
+  .moments-section { background: var(--wood); color: var(--cream); position: relative; overflow: hidden; }
+  .moments-section::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 50%; height: 80%;
+    background: radial-gradient(circle, rgba(193,84,45,0.25), transparent 65%);
+    pointer-events: none;
+  }
+  .moments-list {
+    columns: 2;
+    column-gap: 3rem;
+    margin: 2.5rem 0 3rem;
+  }
+  .moments-list p {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 400;
+    color: var(--cream);
+    opacity: 0.95;
+    margin-bottom: 1.1rem;
+    break-inside: avoid;
+    max-width: none;
+  }
+  .moments-list p::before {
+    content: '— ';
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+
+  /* ====== Section 7: Location ====== */
+  .location-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .location-map {
+    position: relative;
+    aspect-ratio: 1/1;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--cream-warm);
+    border: 1px solid var(--line);
+  }
+  .location-map img { width: 100%; height: 100%; object-fit: cover; }
+  .location-pin {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px; height: 56px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 0 rgba(193,84,45,0.5);
+    animation: pulse 2.4s infinite;
+  }
+  .location-pin svg { width: 26px; height: 26px; color: var(--cream); }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(193,84,45,0.5); }
+    70% { box-shadow: 0 0 0 22px rgba(193,84,45,0); }
+    100% { box-shadow: 0 0 0 0 rgba(193,84,45,0); }
+  }
+  .location-text .privacy-note {
+    margin-top: 1.6rem;
+    padding: 1.2rem 1.4rem;
+    border-left: 3px solid var(--terracotta);
+    background: var(--cream-warm);
+    font-size: 0.95rem;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* ====== Section 8: Reviews ====== */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .review-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .review-card .stars { color: var(--terracotta); font-size: 0.95rem; letter-spacing: 0.15em; }
+  .review-card p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--wood);
+    max-width: none;
+    flex-grow: 1;
+  }
+  .review-card .review-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--wood-soft);
+    opacity: 0.75;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--line);
+  }
+  .review-card .review-meta .author { font-weight: 600; opacity: 1; color: var(--wood); }
+
+  /* Guest Favorite badge */
+  .guest-favorite-badge {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.6rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .guest-favorite-badge .badge-medal {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+  .guest-favorite-badge .badge-text h3 { margin-bottom: 0.2rem; }
+  .guest-favorite-badge .badge-text p { margin: 0; font-size: 0.95rem; max-width: 60ch; }
+  .guest-favorite-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-left: auto;
+    text-align: center;
+  }
+  .guest-favorite-stats .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    display: block;
+    line-height: 1.1;
+  }
+  .guest-favorite-stats .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+  }
+  @media (max-width: 640px) {
+    .guest-favorite-stats { margin-left: 0; gap: 1.6rem; }
+  }
+
+  /* ====== Section 9: Info table ====== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .info-item {
+    background: var(--cream-warm);
+    padding: 1.8rem;
+  }
+  .info-item .eyebrow { display: block; margin-bottom: 0.5rem; }
+  .info-item p { font-size: 0.98rem; max-width: none; }
+
+  /* ====== Section 10: FAQ ====== */
+  .faq-list { display: flex; flex-direction: column; }
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-item:first-child { border-top: 1px solid var(--line); }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--wood);
+    user-select: none;
+  }
+  .faq-q .plus {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+  .faq-q .plus::before, .faq-q .plus::after {
+    content: '';
+    position: absolute;
+    background: var(--terracotta);
+    transition: opacity 0.2s ease;
+  }
+  .faq-q .plus::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-1px); }
+  .faq-q .plus::after { left: 50%; top: 0; height: 100%; width: 2px; transform: translateX(-1px); }
+  .faq-item.open .plus::after { opacity: 0; }
+  .faq-item.open .faq-q { color: var(--terracotta); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .faq-a p { padding-bottom: 0; }
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding-bottom: 1.5rem;
+  }
+
+  /* ====== Section 11: Final CTA ====== */
+  .final-cta {
+    position: relative;
+    background: linear-gradient(160deg, var(--wood) 0%, #211a14 100%);
+    color: var(--cream);
+    text-align: center;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(193,84,45,0.3), transparent 70%);
+  }
+  .final-cta-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .final-cta h2 { color: var(--cream); margin-bottom: 1.2rem; }
+  .final-cta p.lede { color: var(--cream); opacity: 0.85; margin: 0 auto 2.2rem; }
+  .final-cta .btn-primary { padding: 1.1rem 2.6rem; font-size: 1.05rem; }
+
+  /* ====== Footer ====== */
+  .footer {
+    background: var(--wood);
+    color: var(--cream);
+    padding: 2.5rem 0;
+    text-align: center;
+    border-top: 1px solid var(--line-light);
+  }
+  .footer p { margin: 0 auto; opacity: 0.6; font-size: 0.85rem; }
+  .footer .brand {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    color: var(--sunset);
+  }
+
+  /* ====== Responsive ====== */
+  @media (max-width: 880px) {
+    .experience-grid, .ideal-wrap, .location-wrap { grid-template-columns: 1fr; }
+    .experience-visual { order: -1; aspect-ratio: 16/10; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+    .gallery-grid .g-wide { grid-column: span 2; }
+    .moments-list { columns: 1; }
+    .nav .btn span.btn-text { display: none; }
+  }
+
+  @media (max-width: 540px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
+    .diff-grid { grid-template-columns: 1fr 1fr; }
+    .nav { padding: 1.2rem var(--gutter); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Focus visibility */
+  a:focus-visible, .faq-q:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="brand">A-Frame <span>Parobé</span></div>
+  <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-outline on-dark">
+    <span class="btn-text">Ver disponibilidade</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+  </a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <img class="hero-bg-image" src="img/20260509_173842.jpg" alt="Vista da propriedade em Parobé ao entardecer" />
+
+  <div class="container hero-content">
+    <span class="eyebrow on-dark">Parobé · Rio Grande do Sul</span>
+    <h1>Um refúgio privativo<br>em meio à <em>natureza</em></h1>
+    <p class="lede">Chalé A-Frame para descansar, desacelerar e viver momentos especiais — fogo de chão, lago e deck à sua espera na Serra Gaúcha.</p>
+    <div class="hero-ctas">
+      <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-primary">
+        Ver datas disponíveis
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <p class="small-note on-dark">Consulte disponibilidade, valores e detalhes da estadia em tempo real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- divider: dark to cream -->
+<svg class="aframe-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="background: var(--wood);">
+  <polygon points="0,100 0,80 360,20 720,80 1080,20 1440,80 1440,100" class="div-wood-to-cream"/>
+</svg>
+
+<!-- ============ SECTION 2: EXPERIÊNCIA ============ -->
+<section class="section">
+  <div class="container experience-grid">
+    <div class="experience-text">
+      <span class="eyebrow">A experiência</span>
+      <h2>Mais do que uma hospedagem,<br>uma experiência de descanso</h2>
+      <p>O chalé foi pensado para quem deseja sair da rotina, respirar ar puro e aproveitar dias mais leves em um ambiente acolhedor, privativo e cheio de charme.</p>
+      <p class="accent-line">Aqui, o tempo passa diferente.</p>
+      <p>Você pode acordar com a tranquilidade da natureza, tomar um café sem pressa, curtir o deck, preparar uma boa refeição na parrilla, acender o fogo de chão ao anoitecer e aproveitar o aconchego de um chalé A-Frame exclusivo.</p>
+      <p>É o lugar ideal para quem busca silêncio, privacidade, conexão e momentos especiais longe da correria do dia a dia.</p>
+      <div class="section-cta">
+        <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-outline">
+          Quero viver essa experiência
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="experience-visual">
+      <img src="img/20260529_070912.jpg" alt="Interior do chalé A-Frame com cozinha e mezanino" loading="lazy">
+      <span class="frame-tag">Clima rústico &amp; aconchegante</span>
+    </div>
+  </div>
+</section>
+
+<!-- divider: cream to dark -->
+<svg class="aframe-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="background: var(--cream);">
+  <polygon points="0,0 0,20 360,80 720,20 1080,80 1440,20 1440,0" class="div-cream-to-wood"/>
+</svg>
+
+<!-- ============ SECTION 3: DIFERENCIAIS ============ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow on-dark">Diferenciais</span>
+      <h2>O que torna o chalé especial</h2>
+      <p style="margin: 0 auto;">Um espaço pensado para unir conforto, natureza e uma experiência memorável.</p>
+    </div>
+
+    <div class="diff-grid">
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V10l7-7 7 7v11M9 21v-6h6v6"/></svg></div>
+        <span>Chalé estilo A-Frame</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M3 6h18M3 18h18"/><circle cx="6" cy="6" r="1.2" fill="currentColor"/><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="6" cy="18" r="1.2" fill="currentColor"/></svg></div>
+        <span>Ambiente privativo em área rural</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M2 12c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/></svg></div>
+        <span>Lago no terreno</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c1 3-2 4-2 7a4 4 0 008 0c2 3 0 6-2 9-2-2-4-2-6 0-3-3-4-9 2-16z"/></svg></div>
+        <span>Fogo de chão</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="18" height="9" rx="1"/><path d="M7 9V6a2 2 0 012-2h6a2 2 0 012 2v3M3 18v2M21 18v2"/></svg></div>
+        <span>Parrilla / churrasqueira</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="13" width="18" height="3"/><path d="M5 16v3M19 16v3M3 13l3-5h12l3 5"/></svg></div>
+        <span>Deck externo</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM7 9V5h10v4M9 13h6"/></svg></div>
+        <span>Cozinha equipada</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 10v4M6 17v2M14 17v2"/></svg></div>
+        <span>Ar-condicionado</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="10" rx="1"/><path d="M7 11V7a5 5 0 0110 0v4M12 15v3"/></svg></div>
+        <span>Self check-in</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M12 2c-3 2-5 5-5 9 4 0 5-3 5-9zM12 8c3 1 5 4 5 8-4 0-5-3-5-8z"/></svg></div>
+        <span>Área verde ampla</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <span>Clima rústico e aconchegante</span>
+      </div>
+      <div class="diff-item">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3 3-5 7-5s7 2 7 5M15 20c0-2 2-4 5-4"/></svg></div>
+        <span>Ideal para casais e pequenas famílias</span>
+      </div>
+    </div>
+
+    <p class="diff-tagline">"Esses diferenciais reforçam o posicionamento do chalé como uma experiência de refúgio na natureza — descanso, romance, privacidade e desaceleração."</p>
+  </div>
+</section>
+
+<!-- divider: dark to warm -->
+<svg class="aframe-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="background: var(--wood);">
+  <polygon points="0,100 0,80 360,20 720,80 1080,20 1440,80 1440,100" fill="var(--cream-warm)" class="div-wood-to-cream"/>
+</svg>
+
+<!-- ============ SECTION 4: GALERIA ============ -->
+<section class="section section-warm">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Galeria</span>
+      <h2>Veja um pouco da experiência</h2>
+      <p style="margin: 0 auto;">Cada detalhe do chalé foi pensado para criar uma estadia acolhedora, bonita e especial.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="g-item g-wide g-tall"><img src="img/20260509_174404.jpg" alt="Chalé A-Frame ao pôr do sol com chimarrão e pinhão" loading="lazy"><span class="g-label">Pôr do sol no chalé</span></div>
+      <div class="g-item"><img src="img/20260403_073006.jpg" alt="Quarto com cama de casal e iluminação aconchegante" loading="lazy"><span class="g-label">Quarto</span></div>
+      <div class="g-item"><img src="img/20260403_020604.jpg" alt="Sala de estar com sofá azul e cozinha integrada" loading="lazy"><span class="g-label">Sala de estar</span></div>
+      <div class="g-item"><img src="img/20260111_140103.jpg" alt="Vista do mezanino para a área externa com fogo de chão" loading="lazy"><span class="g-label">Vista do mezanino</span></div>
+      <div class="g-item"><img src="img/20260509_182127.jpg" alt="Fogo de chão aceso à noite com poltronas de pele" loading="lazy"><span class="g-label">Fogo de chão</span></div>
+      <div class="g-item g-wide"><img src="img/20260501_105427.jpg" alt="Sala de estar com sofá azul e estrutura A-Frame" loading="lazy"><span class="g-label">Sala de estar</span></div>
+      <div class="g-item"><img src="img/20260509_182638.jpg" alt="Rede paraguaia à noite no jardim" loading="lazy"><span class="g-label">Rede no jardim</span></div>
+      <div class="g-item"><img src="img/20260529_111134.jpg" alt="Espaço de parrilla e churrasqueira coberto" loading="lazy"><span class="g-label">Parrilla</span></div>
+      <div class="g-item"><img src="img/20260411_180937.jpg" alt="Ovelhas no pasto da propriedade" loading="lazy"><span class="g-label">Ovelhas no pasto</span></div>
+      <div class="g-item"><img src="img/20260406_071623.jpg" alt="Pinhão e bromélias no jardim" loading="lazy"><span class="g-label">Detalhes do jardim</span></div>
+      <div class="g-item g-wide"><img src="img/20260403_074054.jpg" alt="Fachada lateral do chalé A-Frame ao entardecer" loading="lazy"><span class="g-label">Fachada lateral</span></div>
+      <div class="g-item"><img src="img/20260604_081229.jpg" alt="Lago ao nascer do sol" loading="lazy"><span class="g-label">Pôr do sol no lago</span></div>
+      <div class="g-item"><img src="img/20260529_110032.jpg" alt="Vista externa do chalé A-Frame com jardim" loading="lazy"><span class="g-label">Vista externa</span></div>
+      <div class="g-item"><img src="img/20260529_070912.jpg" alt="Deck do chalé com cadeiras ao amanhecer" loading="lazy"><span class="g-label">Deck ao amanhecer</span></div>
+      <div class="g-item"><img src="img/20260609_234536.jpg" alt="Deck à noite com iluminação aconchegante" loading="lazy"><span class="g-label">Deck à noite</span></div>
+    </div>
+
+    <div class="gallery-cta">
+      <p style="margin: 0 auto 1.5rem;">Gostou do chalé? Escolha suas datas e veja os valores disponíveis.</p>
+      <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-primary">
+        Escolher minhas datas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- divider: warm to cream -->
+<svg class="aframe-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="background: var(--cream-warm);">
+  <polygon points="0,0 0,20 360,80 720,20 1080,80 1440,20 1440,0" class="div-warm-to-cream"/>
+</svg>
+
+<!-- ============ SECTION 5: PARA QUEM É IDEAL ============ -->
+<section class="section">
+  <div class="container ideal-wrap">
+    <div>
+      <span class="eyebrow">Para quem é</span>
+      <h2>Perfeito para quem busca<br>uma pausa da rotina</h2>
+      <p>O chalé é ideal para quem deseja viver dias de descanso em um ambiente tranquilo, bonito e reservado.</p>
+      <div class="section-cta">
+        <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-outline">
+          Planejar minha estadia
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <ul class="ideal-list">
+        <li><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>Casais que querem um final de semana romântico</li>
+        <li><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>Pequenas famílias que buscam contato com a natureza</li>
+        <li><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>Pessoas que querem descansar longe da cidade</li>
+        <li><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>Quem valoriza privacidade e silêncio</li>
+        <li><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>Quem procura uma hospedagem diferente e acolhedora</li>
+        <li><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>Quem deseja aproveitar fogo de chão, parrilla, lago e área verde</li>
+      </ul>
+      <p class="ideal-closing">A proposta não é apenas dormir fora de casa. É viver alguns dias com <strong>mais calma, mais presença e mais conexão.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- divider: cream to dark -->
+<svg class="aframe-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="background: var(--cream);">
+  <polygon points="0,0 0,20 360,80 720,20 1080,80 1440,20 1440,0" class="div-cream-to-wood"/>
+</svg>
+
+<!-- ============ SECTION 6: MOMENTOS ============ -->
+<section class="section moments-section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow on-dark">Momentos</span>
+      <h2>Dias simples, bonitos<br>e memoráveis</h2>
+      <p style="margin: 0 auto;">No chalé, a experiência acontece nos detalhes.</p>
+    </div>
+
+    <div class="moments-list">
+      <p>Um café tranquilo pela manhã.</p>
+      <p>Uma caminhada pela área verde.</p>
+      <p>Um vinho no fim do dia.</p>
+      <p>O fogo de chão aceso à noite.</p>
+      <p>Uma refeição preparada com calma.</p>
+      <p>O silêncio da natureza.</p>
+      <p>O aconchego de um chalé bonito, reservado e acolhedor.</p>
+    </div>
+
+    <p style="max-width: 56ch; margin: 0 auto 2.5rem; text-align: center;">É uma estadia para desacelerar, conversar mais, descansar melhor e aproveitar o que normalmente passa rápido demais na rotina.</p>
+
+    <div style="text-align: center;">
+      <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-primary">
+        Quero reservar minha experiência
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- divider: dark to cream -->
+<svg class="aframe-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="background: var(--wood);">
+  <polygon points="0,100 0,80 360,20 720,80 1080,20 1440,80 1440,100" class="div-wood-to-cream"/>
+</svg>
+
+<!-- ============ SECTION 7: LOCALIZAÇÃO ============ -->
+<section class="section">
+  <div class="container location-wrap">
+    <div class="location-map">
+      <img src="img/20260604_074552.jpg" alt="Paisagem rural ao amanhecer em Parobé, Rio Grande do Sul" loading="lazy">
+      <div class="location-pin">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+      </div>
+    </div>
+    <div class="location-text">
+      <span class="eyebrow">Localização</span>
+      <h2>Um refúgio em Parobé/RS</h2>
+      <p>O chalé está localizado em Parobé, no Rio Grande do Sul, em um ambiente rural com forte presença de natureza, privacidade e clima de descanso.</p>
+      <p>É uma ótima opção para quem vem da Região Metropolitana, Vale dos Sinos, Serra Gaúcha e cidades próximas, buscando uma experiência curta, especial e próxima da natureza.</p>
+      <div class="privacy-note">
+        Por segurança e privacidade, o endereço completo e as orientações detalhadas de acesso são enviados após a confirmação da reserva.
+      </div>
+      <div class="section-cta">
+        <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-outline">
+          Ver datas disponíveis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 8: AVALIAÇÕES ============ -->
+<section class="section section-warm">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Avaliações</span>
+      <h2>Quem se hospeda sente a diferença</h2>
+      <p style="margin: 0 auto;">Avaliações reais de hóspedes que ficaram no chalé, direto do Airbnb.</p>
+    </div>
+
+    <div class="guest-favorite-badge">
+      <div class="badge-medal">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><path d="M12 2l2.39 4.84 5.34.78-3.87 3.77.91 5.32L12 14.27 7.23 16.7l.91-5.32L4.27 7.61l5.34-.78L12 2z"/></svg>
+      </div>
+      <div class="badge-text">
+        <h3>Preferido dos Hóspedes</h3>
+        <p>Uma das acomodações no Airbnb que fazem mais sucesso com os hóspedes — está entre as 10% mais bem avaliadas, com base em avaliações, comentários e confiabilidade.</p>
+      </div>
+      <div class="guest-favorite-stats">
+        <div>
+          <span class="stat-num">5,0</span>
+          <span class="stat-label">Nota geral</span>
+        </div>
+        <div>
+          <span class="stat-num">5</span>
+          <span class="stat-label">Avaliações</span>
+        </div>
+        <div>
+          <span class="stat-num">Top 10%</span>
+          <span class="stat-label">das acomodações</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <span class="stars">★★★★★</span>
+        <p>"Foi uma experiência incrível. Local receptivo, muito iluminado a noite, aconchegante. Fui sozinha e vivi dias incríveis. O anfitrião respondia rápido. Me senti super à vontade. Fiz churrasco, acendi a fogueira, pesquei, descansei. Era exatamente o que buscava. Super recomendo e com certeza, voltarei!"</p>
+        <div class="review-meta">
+          <span class="author">Janaina</span>
+          <span>9 anos no Airbnb</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <span class="stars">★★★★★</span>
+        <p>"Estadia muito boa. Local surpreende positivamente, sendo até melhor do que nas fotos. Conta com quiosque para parrilla e outro com churrasqueira, além de ter um espaço com fogo de chão, próprio para fazer comidas. Local limpo e muito tranquilo. Excelente acomodação."</p>
+        <div class="review-meta">
+          <span class="author">Daniel</span>
+          <span>7 anos no Airbnb · abril de 2026</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <span class="stars">★★★★★</span>
+        <p>"A hospedagem no chalé foi incrível, o local é ainda mais lindo pessoalmente. Espaço ao ar livre cheio de atrativos, tais como redário, fogo de chão, parrilla, churrasqueira e ainda cheio de animais que podemos alimentar. O anfitrião Felipe foi extremamente solícito, tirou minhas dúvidas, atendeu a pedidos, e deu dicas imprescindíveis. Sem sombra de dúvidas retornarei em breve, e indico esse pedacinho de paraíso na terra."</p>
+        <div class="review-meta">
+          <span class="author">Jhessica</span>
+          <span>7 anos no Airbnb · maio de 2026</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <span class="stars">★★★★★</span>
+        <p>"É até difícil descrever essa cabana, de tão surreal que ela é! Me senti em casa. Foram 4 dias de conexão com a natureza e calmaria. O local é bem abastecido, desde café, temperos, azeite e arroz, o que facilitou muito. A estrutura é ótima, o acesso é fácil, e o Felipe foi sempre muito prestativo durante toda a estadia. Meu local favorito também foi a parte dos redários, que delícia poder descansar nessa área!"</p>
+        <div class="review-meta">
+          <span class="author">Sara</span>
+          <span>6 anos no Airbnb · abril de 2026</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <span class="stars">★★★★★</span>
+        <p>"Muito bom o lugar, superou as expectativas com certeza. Voltaria mais vezes."</p>
+        <div class="review-meta">
+          <span class="author">Luis Davi</span>
+          <span>5 anos no Airbnb · 1 semana atrás</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-outline">
+        Ver mais detalhes da hospedagem
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 9: INFORMAÇÕES IMPORTANTES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Antes de reservar</span>
+      <h2>Informações importantes</h2>
+      <p>O chalé foi preparado para oferecer uma estadia confortável, prática e acolhedora.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="eyebrow">Capacidade</span>
+        <p>Até 4 hóspedes.</p>
+      </div>
+      <div class="info-item">
+        <span class="eyebrow">Ambientes</span>
+        <p>Chalé com quarto térreo, mezanino e sala integrada.</p>
+      </div>
+      <div class="info-item">
+        <span class="eyebrow">Estrutura</span>
+        <p>Cozinha equipada, banheiro interno, área externa, deck, fogo de chão, parrilla e área verde.</p>
+      </div>
+      <div class="info-item">
+        <span class="eyebrow">Check-in</span>
+        <p>Acesso prático por self check-in, com orientações enviadas antes da chegada.</p>
+      </div>
+      <div class="info-item">
+        <span class="eyebrow">Pets</span>
+        <p>Aceitamos pets mediante as condições informadas na reserva.</p>
+      </div>
+      <div class="info-item">
+        <span class="eyebrow">Reservas</span>
+        <p>Realizadas por plataforma segura, com datas, valores, regras e disponibilidade atualizados em tempo real.</p>
+      </div>
+    </div>
+
+    <div class="section-cta" style="text-align: center;">
+      <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-primary">
+        Consultar disponibilidade
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 10: FAQ ============ -->
+<section class="section section-warm">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">O chalé fica onde?<span class="plus"></span></div>
+        <div class="faq-a"><p>O chalé fica em Parobé/RS, em uma área rural com natureza, privacidade e clima de descanso.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Quantas pessoas o chalé acomoda?<span class="plus"></span></div>
+        <div class="faq-a"><p>O chalé acomoda até 4 hóspedes.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Tem cozinha equipada?<span class="plus"></span></div>
+        <div class="faq-a"><p>Sim. O chalé possui cozinha equipada para uma estadia confortável.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Tem churrasqueira?<span class="plus"></span></div>
+        <div class="faq-a"><p>Sim. O espaço conta com parrilla/churrasqueira.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Tem fogo de chão?<span class="plus"></span></div>
+        <div class="faq-a"><p>Sim. O chalé possui fogo de chão na área externa.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Aceita pets?<span class="plus"></span></div>
+        <div class="faq-a"><p>Sim, mediante as condições informadas no momento da reserva.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Como funciona o check-in?<span class="plus"></span></div>
+        <div class="faq-a"><p>O check-in é feito de forma prática, com orientações enviadas antes da chegada.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Onde vejo valores e datas disponíveis?<span class="plus"></span></div>
+        <div class="faq-a"><p>Clicando nos botões da página, você acessa as datas, valores e detalhes atualizados da hospedagem.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 11: FECHAMENTO ============ -->
+<section class="section final-cta">
+  <div class="container final-cta-inner">
+    <span class="eyebrow on-dark">Reserve agora</span>
+    <h2 style="margin-top: 0.6rem;">Pronto para viver essa experiência?</h2>
+    <p class="lede">O chalé é um convite para desacelerar, descansar e aproveitar momentos especiais em meio à natureza. Escolha suas datas, veja os valores disponíveis e planeje sua estadia.</p>
+    <a href="https://airbnb.com.br/h/aframeparobe" target="_blank" rel="noopener" class="btn btn-primary">
+      Reservar agora
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+    <p class="small-note on-dark" style="margin: 1.2rem auto 0;">Datas, valores, regras e disponibilidade são atualizados em tempo real na plataforma de reserva.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="brand">A-Frame Parobé</div>
+    <p>Chalé A-Frame em Parobé/RS — refúgio privativo em meio à natureza.</p>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function (q) {
+    function toggle() {
+      var item = q.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
+        if (openItem !== item) {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.toggle('open', !isOpen);
+      q.setAttribute('aria-expanded', String(!isOpen));
+    }
+    q.addEventListener('click', toggle);
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
